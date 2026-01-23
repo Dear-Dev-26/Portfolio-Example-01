@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/*
+ * Custom color palette for Emerald Green + White theme
+ */
+@theme {
+  --color-primary: #10B981;
+  --color-primary-light: #34D399;
+  --color-primary-dark: #059669;
+  --color-background: #F8FFF9;
+  --color-background-alt: #FFFFFF;
+  --color-text: #143D2E;
+  --color-text-light: #4C6F5A;
+  --color-border: #D4F5E3;
+  --color-error: #EF4444;
+  --color-warning: #F59E0B;
+  --color-success: #10B981;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased bg-background text-text;
+  }
+  
+  /* Dark mode overrides */
+  .dark {
+    --color-background: #0f172a;
+    --color-background-alt: #1e293b;
+    --color-text: #f1f5f9;
+    --color-text-light: #cbd5e1;
+    --color-border: #334155;
+  }
+}
+
+@layer utilities {
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
+
+/* Custom animations */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
