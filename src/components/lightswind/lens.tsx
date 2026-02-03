@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { AnimatePresence, motion, Easing } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 function cn(...inputs: (string | undefined | null | boolean)[]) {
   return inputs.filter(Boolean).join(" ");
@@ -25,7 +25,7 @@ interface LensProps {
   borderColor?: string;
   shadowIntensity?: 'none' | 'light' | 'medium' | 'heavy';
   animationDuration?: number;
-  animationEasing?: Easing | Easing[];
+  animationEasing?: any;
   maskShape?: 'circle' | 'square';
   opacity?: number;
   blurEdge?: boolean;

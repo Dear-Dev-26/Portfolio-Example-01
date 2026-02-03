@@ -8,12 +8,27 @@ import { DynamicNavigation } from './lightswind/dynamic-navigation';
 const Navbar: React.FC = () => {
   const { darkMode, toggleDarkMode } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
   const hamburgerRef = useRef<any>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
+      
+      // Get all sections
+      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'achievements', 'contact'];
+      const scrollPosition = window.scrollY + 100; // Offset for navbar height
+      
+      // Find the current section
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section && scrollPosition >= section.offsetTop) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
+    
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -53,7 +68,7 @@ const Navbar: React.FC = () => {
   return (
     <>
       <motion.nav
-        className={`fixed w-full z-50 transition-all duration-300 ${
+        className={`fixed w-full z-100 transition-all duration-300 ${
           isScrolled
             ? 'bg-background-alt/80 backdrop-blur-sm py-2 shadow-sm border-b border-border'
             : 'bg-transparent py-4'
@@ -73,6 +88,7 @@ const Navbar: React.FC = () => {
                 backgroundColor="bg-transparent"
                 textColor="text-text-light"
                 highlightColor="bg-primary/20"
+                activeLink={activeSection}
                 onLinkClick={(id) => {
                   const item = navItems.find(item => item.id === id);
                   if (item) {

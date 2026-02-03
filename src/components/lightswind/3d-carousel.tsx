@@ -5,12 +5,11 @@ import React, {
   useRef,
   useEffect,
   useState,
-  TouchEvent,
+  TouchEvent as ReactTouchEvent,
 } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import { Card, CardContent } from "@/app/component2/ui/card";
-import { useIsMobile } from "../hooks/use-mobile";
-import Link from "next/link";
+import { Card, CardContent } from "./card";
+import { useIsMobile } from "../../hooks/use-mobile";
 
 export interface ThreeDCarouselItem {
   id: number;
@@ -66,15 +65,18 @@ const ThreeDCarousel = ({
       ([entry]) => setIsInView(entry.isIntersecting),
       { threshold: 0.2 }
     );
+    if (carouselRef.current) {
+      observer.observe(carouselRef.current);
+    }
     return () => observer.disconnect();
   }, []);
 
-  const onTouchStart = (e: TouchEvent) => {
+  const onTouchStart = (e: ReactTouchEvent<HTMLDivElement>) => {
     setTouchStart(e.targetTouches[0].clientX);
     setTouchEnd(null);
   };
 
-  const onTouchMove = (e: TouchEvent) => {
+  const onTouchMove = (e: ReactTouchEvent<HTMLDivElement>) => {
     setTouchEnd(e.targetTouches[0].clientX);
   };
 
@@ -100,7 +102,7 @@ const ThreeDCarousel = ({
   return (
     <section
       id="ThreeDCarousel"
-      className="bg-transparent min-w-full mx-aut 
+      className="bg-transparent min-w-full mx-auto 
     flex items-center justify-center"
     >
       <div

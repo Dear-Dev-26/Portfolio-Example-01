@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { BorderBeam } from './lightswind/border-beam';
 import { useTheme } from '../contexts/ThemeContext';
+import profileImage from '../assets/KNT Profile.jpg';
+import OrbitCard from './lightswind/orbit-card';
 
 const Hero: React.FC = () => {
   const { darkMode } = useTheme();
@@ -70,10 +72,26 @@ const Hero: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.8 }}
             >
-              <button className="px-8 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-light transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-transform duration-300">
+              <button 
+                className="px-8 py-3 bg-primary cursor-pointer text-white font-medium rounded-lg hover:bg-primary-light transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-transform duration-300"
+                onClick={() => {
+                  const projectsSection = document.getElementById('projects');
+                  if (projectsSection) {
+                    projectsSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+              >
                 View Projects
               </button>
-              <button className="px-8 py-3 bg-transparent border-2 border-primary text-primary font-medium rounded-lg hover:bg-primary hover:bg-opacity-10 transition-all">
+              <button 
+                className="px-8 py-3 cursor-pointer bg-transparent border-2 border-primary text-primary font-medium rounded-lg hover:bg-white hover:bg-opacity-10 transition-all"
+                onClick={() => {
+                  const contactSection = document.getElementById('contact');
+                  if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+              >
                 Contact Me
               </button>
             </motion.div>
@@ -86,30 +104,24 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="flex justify-center"
           >
-            <div className="relative">
-              <div className="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-primary to-primary-light rounded-full overflow-hidden shadow-2xl relative">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-full flex items-center justify-center text-gray-500">
-                  Profile Image
-                </div>
-                <BorderBeam 
-                  className="absolute inset-0 rounded-full"
-                  size={100}
-                  duration={8}
-                  delay={0}
-                  colorFrom={darkMode ? "#10B981" : "#059669"}
-                  colorTo={darkMode ? "#34D399" : "#10B981"}
-                  borderThickness={2}
-                  opacity={0.5}
-                  glowIntensity={0.3}
-                  beamBorderRadius={9999}
-                  reverse={true}
-                  initialOffset={0}
-                  speedMultiplier={1}
+            <div className="relative flex items-center justify-center">
+              {/* Custom circular orbit effect */}
+              <div className="absolute w-80 h-80 md:w-96 md:h-96 rounded-full animate-pulse">
+                <div className="w-full h-full rounded-full bg-gradient-to-r from-primary/30 via-transparent to-primary/30 animate-spin" style={{ animationDuration: '6s' }}></div>
+              </div>
+              <div className="absolute w-72 h-72 md:w-88 md:h-88 rounded-full animate-ping">
+                <div className="w-full h-full rounded-full bg-gradient-to-r from-secondary/20 via-transparent to-secondary/20" style={{ animationDuration: '4s' }}></div>
+              </div>
+              
+              {/* Main circular profile with orbit glow */}
+              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl z-10">
+                <div className="absolute inset-0 rounded-full animate-pulse bg-gradient-to-r from-primary/20 via-transparent to-secondary/20"></div>
+                <img 
+                  src={profileImage} 
+                  alt="Khant Nyar Thwin" 
+                  className="relative z-10 w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary-light rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
-              <div className="absolute -top-4 -left-4 w-32 h-32 bg-primary rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
-              <div className="absolute top-12 left-12 w-32 h-32 bg-primary-dark rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
             </div>
           </motion.div>
         </div>

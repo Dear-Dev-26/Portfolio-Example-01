@@ -1,8 +1,12 @@
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-// Utility function to merge class names with Tailwind
+/**
+ * Utility function to merge class names
+ * Simplified version that doesn't depend on external packages to avoid white screen issues
+ */
 export function cn(...inputs) {
-    return twMerge(clsx(inputs));
+    return inputs
+        .flat(Infinity)
+        .filter(Boolean)
+        .join(" ");
 }
 // Utility function to format a number with currency
 export function formatCurrency(amount, currency = "USD", options) {
