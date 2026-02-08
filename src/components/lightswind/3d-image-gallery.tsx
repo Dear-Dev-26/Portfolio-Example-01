@@ -57,7 +57,7 @@ const ThreeDImageGallery: React.FC<Image3DGalleryProps> = ({
 
   // Effect to handle auto-rotation
   useEffect(() => {
-    let intervalId: NodeJS.Timeout | null = null; // Local variable to store the interval ID
+    let intervalId: number | null = null; // Local variable to store the interval ID
     if (autoRotate) {
       // Set up an interval to change the active image index
       intervalId = setInterval(() => {

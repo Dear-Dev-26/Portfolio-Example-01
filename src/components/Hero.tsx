@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { BorderBeam } from './lightswind/border-beam';
 import { useTheme } from '../contexts/ThemeContext';
 import profileImage from '../assets/KNT Profile.jpg';
-import OrbitCard from './lightswind/orbit-card';
+
 
 const Hero: React.FC = () => {
   const { darkMode } = useTheme();

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { HamburgerMenuOverlay } from './lightswind/hamburger-menu-overlay';
 import { DynamicNavigation } from './lightswind/dynamic-navigation';
@@ -6,7 +6,6 @@ import { DynamicNavigation } from './lightswind/dynamic-navigation';
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const hamburgerRef = useRef<any>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,7 +52,7 @@ const Navbar: React.FC = () => {
   };
 
   // Custom click handler for desktop navigation
-  const handleDesktopNavClick = (id: string, href: string) => {
+  const handleDesktopNavClick = (href: string) => {
     scrollToSection(href);
   };
 
@@ -89,7 +88,7 @@ const Navbar: React.FC = () => {
                 onLinkClick={(id) => {
                   const item = navItems.find(item => item.id === id);
                   if (item) {
-                    handleDesktopNavClick(id, item.href);
+                    handleDesktopNavClick(item.href);
                   }
                 }}
               />

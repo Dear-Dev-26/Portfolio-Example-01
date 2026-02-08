@@ -255,8 +255,8 @@ const AnimatedNotification: React.FC<AnimatedNotificationProps> = ({
   variant = 'glass'
 }) => {
   const [notes, setNotes] = useState<NotificationItem[]>(notifications);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const dismissTimeouts = useRef<Map<string, NodeJS.Timeout>>(new Map());
+  const timeoutRef = useRef<number | null>(null);
+  const dismissTimeouts = useRef<Map<string, number>>(new Map());
 
   const dismissNotification = useCallback((id: string) => {
     setNotes(prev => {

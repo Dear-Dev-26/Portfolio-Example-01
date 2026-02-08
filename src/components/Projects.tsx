@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import AnimatedNotification from './lightswind/animated-notification';
-import { BorderBeam } from './lightswind/border-beam';
-import { ShinyText } from './lightswind/shiny-text';
+
 import { cn } from '../lib/utils';
 
 import {
   ArrowLeft,
-  Github,
   Clock
 } from 'lucide-react';
 
@@ -42,7 +40,6 @@ const Projects: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('All');
   const [notificationVisible, setNotificationVisible] = useState<boolean>(false);
   const [notificationMessage, setNotificationMessage] = useState<string>('');
-  const [hoveredProject, setHoveredProject] = useState<number | null>(null);
   const [expandedProjectId, setExpandedProjectId] = useState<number | null>(null);
   const [workspaceView, setWorkspaceView] = useState<'grid' | 'details'>('grid');
 
@@ -56,12 +53,6 @@ const Projects: React.FC = () => {
     } else if (project.sourceCodeType === 'google-drive' && project.sourceCodeLink) {
       window.open(project.sourceCodeLink, '_blank');
     }
-  };
-
-  const handleLearnMoreClick = (project: Project) => {
-    // Simple implementation - could be a modal or a new page
-    console.log('Learn more about:', project.title);
-    setWorkspaceView('details');
   };
 
   const handleLiveDemoClick = (project: Project) => {
@@ -187,8 +178,7 @@ const Projects: React.FC = () => {
     ? projects
     : projects.filter(project => project.category === activeFilter);
 
-  const getSpanClass = () => '';
-
+  
   return (
     <section id="projects" className="py-20 bg-background relative overflow-hidden">
       {/* Background decoration */}
@@ -206,7 +196,7 @@ const Projects: React.FC = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <ShinyText className='text-3xl md:text-4xl' speed={4}>My Creative Projects</ShinyText>
+            <span className="text-3xl md:text-4xl">My Creative Projects</span>
           </h2>
           <div className="w-24 h-1 bg-primary mx-auto mb-6 rounded-full"></div>
           <p className="text-text-light max-w-2xl mx-auto text-lg italic">
@@ -336,8 +326,7 @@ const Projects: React.FC = () => {
                       "hover:bg-white/5 hover:shadow-lg hover:shadow-primary/10",
                       "aspect-square w-full max-w-[180px]"
                     )}
-                    onMouseEnter={() => setHoveredProject(project.id)}
-                    onMouseLeave={() => setHoveredProject(null)}
+
                   >
                     {/* App-style Card Shell removed for simple layout */}
 

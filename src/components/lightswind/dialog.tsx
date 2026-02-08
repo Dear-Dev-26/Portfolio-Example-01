@@ -2,7 +2,7 @@
 import * as React from "react";
 import { cn } from "../../lib/utils";
 import { X } from "lucide-react";
-import { motion, AnimatePresence, HTMLMotionProps } from "framer-motion"; // Import motion, AnimatePresence, and HTMLMotionProps
+import { motion, AnimatePresence, type HTMLMotionProps } from "framer-motion"; // Import motion, AnimatePresence, and HTMLMotionProps
 
 interface DialogContextType {
  open: boolean;
@@ -83,7 +83,7 @@ const DialogTrigger = React.forwardRef<HTMLDivElement, DialogTriggerProps & Reac
    {React.Children.map(children, child => {
    if (React.isValidElement(child)) {
  return React.cloneElement(child, {
-    ...child.props
+    ...(child.props as Record<string, any>)
  });
    }
    return child;

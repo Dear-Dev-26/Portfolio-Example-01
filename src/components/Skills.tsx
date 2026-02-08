@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GlowingCard, GlowingCards } from './lightswind/glowing-cards';
+import { GlowingCard } from './lightswind/glowing-cards';
 import CustomGlassFolder from './lightswind/custom-glass-folder';
 import SlidingLogoMarquee from './lightswind/sliding-logo-marquee';
 import { 
@@ -8,7 +8,7 @@ import {
   Globe, 
   Zap, 
   Database, 
-  Settings, 
+ 
   Layers, 
   GitBranch, 
   Github, 

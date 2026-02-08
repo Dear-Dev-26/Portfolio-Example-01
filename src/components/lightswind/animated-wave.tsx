@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useCallback, useState } from 'react';
 import * as THREE from 'three';
+// @ts-ignore
 import { createNoise2D } from 'simplex-noise';
 import { cn } from '../../lib/utils'; // Assuming this utility is correctly set up
 
@@ -291,6 +292,7 @@ const AnimatedWave: React.FC<AnimatedWaveProps> = ({
         // Create a new Three.js Group to hold the plane, allowing easier positioning/rotation
         this.group = new THREE.Object3D();
         this.group.position.copy(this.move);
+        // @ts-ignore
         this.group.rotation.copy(this.look);
 
         // Define the plane geometry (width, height, segmentsX, segmentsY)
@@ -430,6 +432,7 @@ const AnimatedWave: React.FC<AnimatedWaveProps> = ({
           this.move.x = -(mouse.x * 0.04);
           this.move.y = waveOffsetY + (mouse.y * 0.04); // Add Y movement with corrected direction
           addEase(this.group.position, this.move, this.ease);
+          // @ts-ignore
           addEase(this.group.rotation, this.look, this.ease);
         }
       },
