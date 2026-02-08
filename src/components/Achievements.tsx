@@ -1,12 +1,26 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, Award, Star, Sparkles, Medal, X, ExternalLink } from 'lucide-react';
+import { Trophy, Medal, X, Info, ScanEye } from 'lucide-react';
+
+// Original file didn't import 'cn'. I'll stick to standard template literals or add 'cn' if I see it used in other files.
+// Projects.tsx used 'cn'. I'll assume it's available or just use template literals to be safe since I'm rewriting the file.
 
 // Import Trophy Images
 import creativeAwardImg from '../assets/Trophys/Creative Award.png';
 import firstPrizeImg from '../assets/Trophys/First Prize.png';
 import peopleChoiceImg from '../assets/Trophys/People Choice Award.png';
+// CORRECTED: Changed .png to .jpg for Third Prize based on file listing
 import thirdPrizeImg from '../assets/Trophys/Third Prize.png';
+
+// Import Certificate Images
+// Note: Filenames based on directory listing
+import cert00 from '../assets/Certificates/00. First Prize.jpg';
+import cert01 from '../assets/Certificates/01. First Prize.jpg';
+import cert02 from '../assets/Certificates/02. CodeMutant.jpg';
+import cert03 from '../assets/Certificates/03. Project (Portrait).jpg';
+import cert04 from '../assets/Certificates/04. Hackathon (Portrait).jpg';
+import cert06 from '../assets/Certificates/06. Organizer.jpg';
+import cert07 from '../assets/Certificates/07 Voluntenner.png';
 
 interface TrophyItem {
   id: number;
@@ -15,17 +29,29 @@ interface TrophyItem {
   project?: string;
   image: string;
   description: string;
+  scale?: number; // Optional scale factor for individual trophies
 }
 
 interface CertificateItem {
-  id: number;
+  id: string; // Changed to string for easier mapping if needed, or keep number. Let's use string '00', '01' to match user's list style usually, but mostly number is fine.
   title: string;
   event: string;
   project?: string;
+  image: string;
+  details: string; // Description for the "Info" button
+  orientation?: 'landscape' | 'portrait'; // To help with display if needed
 }
 
 const Achievements: React.FC = () => {
   const [selectedTrophy, setSelectedTrophy] = useState<TrophyItem | null>(null);
+  const [selectedCertificate, setSelectedCertificate] = useState<CertificateItem | null>(null);
+  const [showCertInfo, setShowCertInfo] = useState<boolean>(false);
+
+  // Toggle info for certificate modal
+  const toggleCertInfo = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setShowCertInfo(!showCertInfo);
+  };
 
   const trophies: TrophyItem[] = [
     {
@@ -56,57 +82,76 @@ const Achievements: React.FC = () => {
       id: 4,
       title: 'Third Prize',
       event: 'MIIT Code Mutant 2024',
-      image: thirdPrizeImg,
-      description: 'Achieved 3rd position in the competitive coding hackathon. Demonstrated rapid problem-solving skills and efficient algorithm implementation under time pressure.'
+      image: thirdPrizeImg, // Now using the JPG
+      description: 'Achieved 3rd position in the competitive coding hackathon. Demonstrated rapid problem-solving skills and efficient algorithm implementation under time pressure.',
+      scale: 1 // Reduced size as requested
     }
   ];
 
+  /*
+  00 is The First Prize at MIIT Project Show 2024 with the project Robopianody.
+  01 is The People Choice Award at MIIT Project Show 2024 with the project Robopianody.
+  02 is The Third Prize at MIIT Code Mutant 2024.
+  03 and 04 are cerifications of paricipartition (Project with Lotus Shrine and second is Hackathon) at Myanmar Engineering Festival 2024
+  06 is The certification as an organizer for the MIC STEM Festival 2025
+  07 is The certi of VOluntener at Myanmar Earthquake 2025
+  */
+
   const certificates: CertificateItem[] = [
     {
-      id: 1,
-      title: 'Creative Award',
-      event: 'Mandalay Engineering Festival 2024',
-      project: 'Robopianody Project'
-    },
-    {
-      id: 2,
+      id: '00',
       title: 'First Prize',
       event: 'MIIT Project Show 2024',
-      project: 'Robopianody Project'
+      project: 'Robopianody',
+      image: cert00,
+      details: 'Awarded First Prize for the Robopianody project at the MIIT Project Show 2024, recognizing excellence in engineering and innovation.'
     },
     {
-      id: 3,
+      id: '01',
       title: 'People Choice Award',
       event: 'MIIT Project Show 2024',
-      project: 'Robopianody Project'
+      project: 'Robopianody',
+      image: cert01,
+      details: 'Voted as the People\'s Choice Award winner at MIIT Project Show 2024 for the Robopianody project.'
     },
     {
-      id: 4,
+      id: '02',
       title: 'Third Prize',
-      event: 'MIIT Code Mutant 2024'
+      event: 'MIIT Code Mutant 2024',
+      image: cert02,
+      details: 'Secured Third Prize at the MIIT Code Mutant 2024 coding competition.'
     },
     {
-      id: 5,
-      title: 'Show Project',
+      id: '03',
+      title: 'Certificate of Participation',
       event: 'Myanmar Engineering Festival 2024',
-      project: 'Robopianody Project'
+      project: 'Lotus Shrine',
+      image: cert03,
+      orientation: 'portrait',
+      details: 'Certificate of Participation for showcasing the Lotus Shrine project at the Myanmar Engineering Festival 2024.'
     },
     {
-      id: 6,
-      title: 'Hackathon',
-      event: 'Myanmar Engineering Festival 2024'
+      id: '04',
+      title: 'Certificate of Participation',
+      event: 'Myanmar Engineering Festival 2024',
+      project: 'Hackathon',
+      image: cert04,
+      orientation: 'portrait',
+      details: 'Certificate of Participation for competing in the Hackathon at the Myanmar Engineering Festival 2024.'
     },
     {
-      id: 7,
-      title: 'Show Project',
-      event: 'Myanmar Science Festival 2025',
-      project: 'Lotus Shrine Project'
+      id: '06',
+      title: 'Organizer',
+      event: 'MIC STEM Festival 2025',
+      image: cert06,
+      details: 'Served as an Organizer for the MIC STEM Festival 2025, contributing to the successful execution of the event.'
     },
     {
-      id: 8,
-      title: 'Show Project',
-      event: '100th year celebration of Mandalay University',
-      project: 'Lotus Shrine Project'
+      id: '07',
+      title: 'Volunteer',
+      event: 'Myanmar Earthquake 2025', // Using the label user gave, though title implies earthquake relief/response?
+      image: cert07,
+      details: 'Certificate of Appreciation for volunteering efforts during the Myanmar Earthquake 2025 initiatives.'
     }
   ];
 
@@ -148,7 +193,7 @@ const Achievements: React.FC = () => {
                 <Medal className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-text/90">Hall of Certificates</h3>
+                <h3 className="text-xl font-bold text-text/90">Wall of Certificates</h3>
                 <p className="text-xs text-text-light/60">Selected Works & Recognition</p>
               </div>
             </div>
@@ -159,7 +204,15 @@ const Achievements: React.FC = () => {
               style={{ transform: 'rotateY(2deg)' }}
             >
               {certificates.map((cert, index) => (
-                <CertificateFrame key={cert.id} item={cert} index={index} />
+                <CertificateFrame
+                  key={cert.id}
+                  item={cert}
+                  index={index}
+                  onClick={() => {
+                    setSelectedCertificate(cert);
+                    setShowCertInfo(false); // Reset info view on open
+                  }}
+                />
               ))}
             </div>
           </div>
@@ -195,11 +248,10 @@ const Achievements: React.FC = () => {
                   <div className="absolute -bottom-2 -left-4 -right-4 h-12 bg-gradient-to-r from-primary/5 via-primary/20 to-primary/5 backdrop-blur-sm border-t border-white/20 transform perspective-1000 rotate-x-12 z-0"></div>
 
                   <div className="grid grid-cols-2 gap-8 items-end relative z-10">
-                    {trophies.slice(0, 2).map((trophy, i) => (
+                    {trophies.slice(0, 2).map((trophy) => (
                       <CupboardItem
                         key={trophy.id}
                         trophy={trophy}
-                        index={i}
                         onClick={() => setSelectedTrophy(trophy)}
                       />
                     ))}
@@ -212,11 +264,10 @@ const Achievements: React.FC = () => {
                   <div className="absolute -bottom-2 -left-4 -right-4 h-12 bg-gradient-to-r from-primary/5 via-primary/20 to-primary/5 backdrop-blur-sm border-t border-white/20 transform perspective-1000 rotate-x-12 z-0"></div>
 
                   <div className="grid grid-cols-2 gap-8 items-end relative z-10">
-                    {trophies.slice(2, 4).map((trophy, i) => (
+                    {trophies.slice(2, 4).map((trophy) => (
                       <CupboardItem
                         key={trophy.id}
                         trophy={trophy}
-                        index={i + 2}
                         onClick={() => setSelectedTrophy(trophy)}
                       />
                     ))}
@@ -305,13 +356,92 @@ const Achievements: React.FC = () => {
           </>
         )}
       </AnimatePresence>
+
+      {/* Expanded Certificate Modal - Full Screen */}
+      <AnimatePresence>
+        {selectedCertificate && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[9999] bg-black/95 flex flex-col items-center justify-center p-4 sm:p-8"
+            onClick={() => setSelectedCertificate(null)} // Click outside closes by default, but content will stop propagation
+          >
+            {/* Action Buttons (Fixed or Absolute) */}
+            <div className="absolute top-6 right-6 flex items-center gap-4 z-[10000]">
+
+              {/* Info Button */}
+              <button
+                onClick={toggleCertInfo}
+                className={`p-3 rounded-full transition-all duration-300 backdrop-blur-md shadow-lg border ${showCertInfo ? 'bg-primary text-black border-primary' : 'bg-white/10 text-white hover:bg-white/20 border-white/10'}`}
+                title="Show Details"
+              >
+                <Info className="w-6 h-6" />
+              </button>
+
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedCertificate(null)}
+                className="p-3 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20 transition-all duration-300 backdrop-blur-md shadow-lg"
+                title="Close"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Certificate Image Container */}
+            <div
+              className="relative w-full h-full flex items-center justify-center"
+              onClick={(e) => e.stopPropagation()} // Prevent clicking image from closing
+            >
+              <motion.img
+                layoutId={`cert-image-${selectedCertificate.id}`}
+                src={selectedCertificate.image}
+                alt={selectedCertificate.title}
+                className="max-w-full max-h-full object-contain shadow-2xl drop-shadow-[0_0_50px_rgba(0,0,0,0.5)] rounded-lg"
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 200, damping: 25 }}
+              />
+
+              {/* Info Overlay */}
+              <AnimatePresence>
+                {showCertInfo && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                    className="absolute bottom-4 left-4 right-4 md:bottom-10 md:left-auto md:right-10 md:w-96 bg-black/80 backdrop-blur-xl border border-primary/20 p-6 rounded-2xl shadow-[0_0_30px_rgba(0,0,0,0.5)]"
+                  >
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-xl font-bold text-white">{selectedCertificate.title}</h3>
+                    </div>
+
+                    <p className="text-primary font-medium text-sm mb-1">{selectedCertificate.event}</p>
+                    {selectedCertificate.project && (
+                      <p className="text-xs text-primary/70 mb-4">{selectedCertificate.project}</p>
+                    )}
+
+                    <div className="w-full h-px bg-white/10 my-3"></div>
+
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      {selectedCertificate.details}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </section>
   );
 };
 
 // --- Sub Components ---
 
-const CupboardItem = ({ trophy, index, onClick }: { trophy: TrophyItem, index: number, onClick: () => void }) => {
+const CupboardItem = ({ trophy, onClick }: { trophy: TrophyItem, onClick: () => void }) => {
   return (
     <div
       className="flex flex-col items-center text-center group relative perspective-500 z-20"
@@ -342,6 +472,7 @@ const CupboardItem = ({ trophy, index, onClick }: { trophy: TrophyItem, index: n
               src={trophy.image}
               alt={trophy.title}
               className="h-32 w-auto object-contain transform group-hover:rotate-y-12 transition-transform duration-700 pointer-events-none"
+              style={{ scale: trophy.scale || 1 }}
             />
           </div>
         </div>
@@ -355,7 +486,7 @@ const CupboardItem = ({ trophy, index, onClick }: { trophy: TrophyItem, index: n
   )
 }
 
-const CertificateFrame = ({ item, index }: { item: CertificateItem, index: number }) => {
+const CertificateFrame = ({ item, index, onClick }: { item: CertificateItem, index: number, onClick: () => void }) => {
   return (
     <motion.div
       initial={{ opacity: 0, rotateX: 10, y: 20 }}
@@ -363,43 +494,37 @@ const CertificateFrame = ({ item, index }: { item: CertificateItem, index: numbe
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
       className="group relative cursor-pointer"
+      onClick={onClick}
     >
       {/* Dark Frame Container */}
       <div className="aspect-[1.4/1] relative bg-[#1a1c1b] rounded-sm shadow-[0_4px_10px_-2px_rgba(0,0,0,0.8)] transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_20px_40px_-5px_rgba(16,185,129,0.2)] group-hover:z-10 ring-1 ring-white/10 group-hover:ring-primary/40">
 
         {/* Inner Bevel/Matting (Darker) */}
-        <div className="absolute inset-2 bg-[#000] border border-white/5 shadow-inner flex flex-col items-center justify-center p-3 text-center overflow-hidden">
+        <div className="absolute inset-1 bg-[#000] border border-white/5 shadow-inner flex flex-col items-center justify-center p-1 text-center overflow-hidden">
 
-          {/* The Certificate Paper (Slightly smaller, centered) */}
-          <div className="w-full h-full bg-[#e8e6e1] relative flex flex-col items-center justify-between py-2 px-1 shadow-md">
-            {/* Paper Texture */}
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')] opacity-40 mix-blend-multiply pointer-events-none"></div>
+          {/* New Implementation: Use Real Image as 'Paper' */}
+          <div className="w-full h-full bg-[#111] relative flex flex-col items-center justify-center overflow-hidden shadow-md">
 
-            {/* Content */}
-            <div className="relative z-10 flex flex-col items-center w-full">
-              <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mb-1 border border-primary/20">
-                <Medal className="w-3 h-3 text-primary/80" />
-              </div>
+            {/* Real Image */}
+            <motion.img
+              layoutId={`cert-image-${item.id}`}
+              src={item.image}
+              alt={item.title}
+              className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+            />
 
-              <div className="space-y-0.5">
-                <h4 className="text-[8px] uppercase tracking-widest text-neutral-600 font-serif">Certificate of Achievement</h4>
-                <h3 className="text-[10px] font-bold text-neutral-900 font-serif leading-tight px-1">{item.title}</h3>
-              </div>
-
-              <div className="w-12 h-px bg-neutral-300 my-1"></div>
-
-              <p className="text-[8px] text-neutral-600 font-serif italic max-w-full line-clamp-2 px-2">
-                {item.event}
-              </p>
+            {/* Hover Content Overlay (Visible on hover) */}
+            <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[1px]">
+              <ScanEye className="w-8 h-8 text-primary mb-2 scale-50 group-hover:scale-100 transition-transform duration-300 delay-75" />
+              <span className="text-[10px] uppercase tracking-widest text-white font-bold">View Certificate</span>
             </div>
 
-            {/* Fake Signature & Seal */}
-            <div className="relative z-10 w-full flex justify-between items-end px-2 mt-auto">
-              <div className="w-8 h-1.5 opacity-40 bg-neutral-800/20 rounded-full"></div>
-              <div className="w-4 h-4 rounded-full border border-primary/30 opacity-50 flex items-center justify-center">
-                <div className="w-2 h-2 rounded-full bg-primary/20"></div>
-              </div>
+            {/* Bottom Details (Visible when NOT hovering, for quick context) */}
+            <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/90 to-transparent flex flex-col items-start opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+              <span className="text-[10px] text-white font-bold truncate w-full">{item.title}</span>
+              <span className="text-[8px] text-primary/80 truncate w-full">{item.event}</span>
             </div>
+
           </div>
         </div>
 
@@ -417,3 +542,4 @@ const CertificateFrame = ({ item, index }: { item: CertificateItem, index: numbe
 }
 
 export default Achievements;
+

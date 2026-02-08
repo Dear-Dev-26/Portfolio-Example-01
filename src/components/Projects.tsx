@@ -5,10 +5,10 @@ import { BorderBeam } from './lightswind/border-beam';
 import { ShinyText } from './lightswind/shiny-text';
 import { cn } from '../lib/utils';
 
-import { 
+import {
   ArrowLeft,
-  Globe, 
-  Github
+  Github,
+  Clock
 } from 'lucide-react';
 
 // Import project logos
@@ -57,21 +57,17 @@ const Projects: React.FC = () => {
       window.open(project.sourceCodeLink, '_blank');
     }
   };
-  
+
   const handleLearnMoreClick = (project: Project) => {
     // Simple implementation - could be a modal or a new page
     console.log('Learn more about:', project.title);
     setWorkspaceView('details');
   };
-  
+
   const handleLiveDemoClick = (project: Project) => {
-    if (project.demoLink) {
-      window.open(project.demoLink, '_blank');
-    } else {
-      setNotificationMessage(`${project.title} demo is not currently available.`);
-      setNotificationVisible(true);
-      setTimeout(() => setNotificationVisible(false), 3000);
-    }
+    setNotificationMessage(`${project.title} demo is coming soon! Stay tuned.`);
+    setNotificationVisible(true);
+    setTimeout(() => setNotificationVisible(false), 3000);
   };
 
   const toggleProjectDetails = (projectId: number) => {
@@ -85,7 +81,7 @@ const Projects: React.FC = () => {
   const closeWorkspaceDetails = () => {
     setWorkspaceView('grid');
   };
-  
+
   const projects: Project[] = [
     {
       id: 1,
@@ -95,7 +91,7 @@ const Projects: React.FC = () => {
       category: 'Web',
       logoUrl: lotusShrineLogo,
       sourceCodeType: 'github',
-      sourceCodeLink: 'https://github.com/username/lotus-shrine',
+      sourceCodeLink: 'https://github.com/KhantNyrrThwin/Lotus_Shrine',
       detailedDescription: "Lotus Shrine offers a virtual pilgrimage experience, allowing users to explore Myanmar's sacred pagodas and learn about Buddhist culture.",
       features: ['360° virtual pagoda tours', 'Cultural and historical information', 'Guided meditation sessions'],
       demoLink: 'https://lotus-shrine-virtual.com',
@@ -120,7 +116,7 @@ const Projects: React.FC = () => {
       category: 'Web',
       logoUrl: edupathLogo,
       sourceCodeType: 'github',
-      sourceCodeLink: 'https://github.com/username/edupath-mm',
+      sourceCodeLink: 'https://github.com/KhantNyrrThwin/EduPath-MM',
       demoLink: 'https://edupath-mm.com/demo',
       span: 'medium'
     },
@@ -131,7 +127,8 @@ const Projects: React.FC = () => {
       technologies: ['EdTech', 'Simulation'],
       category: 'Web',
       logoUrl: opgoLogo,
-      sourceCodeType: 'none',
+      sourceCodeType: 'github',
+      sourceCodeLink: 'https://github.com/KhantNyrrThwin/OpGO-',
       demoLink: 'https://opgo-simulator.edu/demo',
       span: 'medium'
     },
@@ -154,8 +151,8 @@ const Projects: React.FC = () => {
       technologies: ['React Native', 'Tourism Tech'],
       category: 'Mobile',
       logoUrl: baganFomoLogo,
-      sourceCodeType: 'github',
-      sourceCodeLink: 'https://github.com/username/bagan-fomo',
+      sourceCodeType: 'google-drive',
+      sourceCodeLink: 'https://drive.google.com/file/d/1CvgUL_cJjI8RhC7NxIOFE8SSyCxkLPJ1/view?usp=sharing',
       demoLink: 'https://bagan-fomo.com/demo',
       span: 'large'
     },
@@ -186,8 +183,8 @@ const Projects: React.FC = () => {
 
   const categories = ['All', 'Web', 'Hardware', 'Robotics', 'Mobile'];
 
-  const filteredProjects = activeFilter === 'All' 
-    ? projects 
+  const filteredProjects = activeFilter === 'All'
+    ? projects
     : projects.filter(project => project.category === activeFilter);
 
   const getSpanClass = () => '';
@@ -299,19 +296,19 @@ const Projects: React.FC = () => {
                           ))}
                         </div>
                         <div className="flex flex-wrap gap-3">
-                          <button 
+                          <button
                             onClick={() => handleLiveDemoClick(project)}
-                            className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-light transition-all duration-300 shadow-lg shadow-primary/20 flex items-center gap-2"
+                            className="px-4 py-2 bg-primary/80 hover:bg-primary text-white text-xs font-bold rounded-xl transition-all duration-300 shadow-lg shadow-primary/20 flex items-center gap-2 cursor-pointer"
                           >
-                            <Globe size={14} />
-                            Demo
+                            <Clock size={14} />
+                            Coming Soon
                           </button>
-                          <button 
+                          <button
                             onClick={() => handleGitHubClick(project)}
                             className={cn(
                               "px-4 py-2 rounded-xl transition-all duration-300 text-xs font-bold",
-                              project.sourceCodeType !== 'none' 
-                                ? "bg-text text-background hover:bg-primary hover:text-white shadow-md" 
+                              project.sourceCodeType !== 'none'
+                                ? "bg-text text-background hover:bg-primary hover:text-white shadow-md"
                                 : "bg-gray-400/10 text-gray-500 cursor-not-allowed border border-gray-400/20"
                             )}
                             title={project.sourceCodeType !== 'none' ? "Source Code" : "Source Unavailable"}
@@ -342,40 +339,40 @@ const Projects: React.FC = () => {
                     onMouseEnter={() => setHoveredProject(project.id)}
                     onMouseLeave={() => setHoveredProject(null)}
                   >
-                {/* App-style Card Shell removed for simple layout */}
+                    {/* App-style Card Shell removed for simple layout */}
 
-              <div className="h-full flex flex-col items-center justify-center p-3 relative z-20 text-center">
-                {/* Logo */}
-                <div className="flex items-center justify-center w-full">
-                  <button
-                    type="button"
-                    onClick={() => toggleProjectDetails(project.id)}
-                    className="group/logo relative w-full flex flex-col items-center"
-                    aria-expanded={expandedProjectId === project.id}
-                    aria-label={`Toggle details for ${project.title}`}
-                  >
-                    <div className="relative flex items-center justify-center mx-auto w-20 h-20 md:w-24 md:h-24">
-                      <img 
-                        src={project.logoUrl} 
-                        alt={project.title}
-                        className="w-full h-full object-contain transition-transform duration-300 group-hover/logo:scale-105"
-                      />
+                    <div className="h-full flex flex-col items-center justify-center p-3 relative z-20 text-center">
+                      {/* Logo */}
+                      <div className="flex items-center justify-center w-full">
+                        <button
+                          type="button"
+                          onClick={() => toggleProjectDetails(project.id)}
+                          className="group/logo relative w-full flex flex-col items-center"
+                          aria-expanded={expandedProjectId === project.id}
+                          aria-label={`Toggle details for ${project.title}`}
+                        >
+                          <div className="relative flex items-center justify-center mx-auto w-20 h-20 md:w-24 md:h-24">
+                            <img
+                              src={project.logoUrl}
+                              alt={project.title}
+                              className="w-full h-full object-contain transition-transform duration-300 group-hover/logo:scale-105"
+                            />
+                          </div>
+                        </button>
+                      </div>
+
+                      {/* Title under laptop */}
+                      <div className="mt-2 text-center">
+                        <h3 className="text-sm font-semibold text-text group-hover:text-primary transition-colors duration-300 leading-tight min-h-[2rem] flex items-center justify-center">
+                          {project.title}
+                        </h3>
+                      </div>
+
+                      {/* Details Panel (Laptop Screen) */}
                     </div>
-                  </button>
-                </div>
 
-                {/* Title under laptop */}
-                <div className="mt-2 text-center">
-                  <h3 className="text-sm font-semibold text-text group-hover:text-primary transition-colors duration-300 leading-tight min-h-[2rem] flex items-center justify-center">
-                    {project.title}
-                  </h3>
-                </div>
-
-                {/* Details Panel (Laptop Screen) */}
-              </div>
-
-              {/* Background Decoration */}
-              <div className="absolute inset-0 bg-grid-pattern opacity-[0.02] pointer-events-none group-hover:opacity-[0.05] transition-opacity" />
+                    {/* Background Decoration */}
+                    <div className="absolute inset-0 bg-grid-pattern opacity-[0.02] pointer-events-none group-hover:opacity-[0.05] transition-opacity" />
                   </motion.div>
                 ))}
               </div>
@@ -383,7 +380,7 @@ const Projects: React.FC = () => {
           </motion.div>
         </div>
       </div>
-      
+
       {/* Animated Notification */}
       {notificationVisible && (
         <div className="fixed bottom-10 right-10 z-50">
