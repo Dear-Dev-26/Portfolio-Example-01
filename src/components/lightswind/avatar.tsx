@@ -10,7 +10,7 @@ interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
   status?: "online" | "offline" | "away" | "busy" | null;
 }
 
-const DEFAULT_AVATAR = `https://robohash.org/${Math.random().toString(36).substring(7)}.png`;
+const DEFAULT_AVATAR = "/image.png";
 
 
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
@@ -31,7 +31,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
 
 Avatar.displayName = "Avatar";
 
-interface AvatarImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {}
+interface AvatarImageProps extends React.ImgHTMLAttributes<HTMLImageElement> { }
 
 const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
   ({ className, src, alt, onError, onLoad, ...props }, ref) => {
@@ -71,7 +71,7 @@ const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
 );
 AvatarImage.displayName = "AvatarImage";
 
-interface AvatarFallbackProps extends React.HTMLAttributes<HTMLDivElement> {}
+interface AvatarFallbackProps extends React.HTMLAttributes<HTMLDivElement> { }
 
 const AvatarFallback = React.forwardRef<HTMLDivElement, AvatarFallbackProps>(
   ({ className, ...props }, ref) => (

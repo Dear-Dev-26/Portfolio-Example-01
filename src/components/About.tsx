@@ -27,7 +27,7 @@ const About: React.FC = () => {
             transition={{ duration: 0.8 }}
           >
             <Card className="overflow-hidden border border-border shadow-lg hover:shadow-xl transition-shadow duration-300 relative group">
-              <BorderBeam 
+              <BorderBeam
                 size={250}
                 duration={12}
                 delay={9}
@@ -37,53 +37,53 @@ const About: React.FC = () => {
               />
               <CardContent className="p-8">
                 <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-                  <motion.div 
+                  <motion.div
                     className="flex-shrink-0"
                     whileHover={{ scale: 1.05 }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     <Avatar className="w-48 h-48 md:w-56 md:h-56 border-4 border-primary/20 shadow-lg">
-                      <AvatarImage 
-                        src="/src/assets/KNT Profile.jpg" 
-                        alt="Khant Nyar Thwin" 
+                      <AvatarImage
+                        src="/image.png"
+                        alt="John Doe"
                       />
                       <AvatarFallback className="text-4xl font-bold bg-primary text-white">
-                        KNT
+                        JD
                       </AvatarFallback>
                     </Avatar>
                   </motion.div>
                   <div className="text-center md:text-left">
-                    <motion.h3 
+                    <motion.h3
                       className="text-2xl md:text-3xl font-bold mb-4 text-text"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 }}
                     >
-                      Hello! I'm <br /> <span className="text-primary">Khant Nyar Thwin</span>
+                      Hello! I'm <br /> <span className="text-primary">John Doe</span>
                     </motion.h3>
-                    <motion.p 
+                    <motion.p
                       className="text-text-light mb-4 leading-relaxed"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.3 }}
                     >
-                      I'm a passionate frontend developer and currently a Computer Science & Engineering student at Myanmar Institute of Information Technology. I'm also interning as a frontend developer at Tech Breeze and developing my skills in UX/UI design.
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                     </motion.p>
-                    <motion.p 
+                    <motion.p
                       className="text-text-light mb-4 leading-relaxed"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.4 }}
                     >
-                      In June last year, I co-founded NPI Studio with my friend where we build freelance commercial projects. My journey in web development has been exciting and I'm constantly learning new technologies and improving my skills.
+                      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
                     </motion.p>
-                    <motion.p 
+                    <motion.p
                       className="text-text-light leading-relaxed"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.5 }}
                     >
-                      As a UX/UI beginner, I'm actively learning design principles and incorporating them into my frontend development work to create better user experiences.
+                      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                     </motion.p>
                   </div>
                 </div>
@@ -99,7 +99,7 @@ const About: React.FC = () => {
             className="space-y-6"
           >
             <Card className="border border-border shadow-md hover:shadow-lg transition-all duration-300 relative group overflow-hidden">
-              <BorderBeam 
+              <BorderBeam
                 size={150}
                 duration={15}
                 delay={3}
@@ -130,13 +130,13 @@ const About: React.FC = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-text-light">
-                  Currently pursuing a degree in Computer Science & Engineering at Myanmar Institute of Information Technology with a focus on web technologies and user experience design.
+                  Currently pursuing a degree in Computer Science & Engineering at the University with a focus on web technologies and user experience design.
                 </p>
               </CardContent>
             </Card>
 
             <Card className="border border-border shadow-md hover:shadow-lg transition-all duration-300 relative group overflow-hidden">
-              <BorderBeam 
+              <BorderBeam
                 size={150}
                 duration={15}
                 delay={6}
@@ -146,9 +146,9 @@ const About: React.FC = () => {
               />
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 text-xl">
-                  <motion.div 
+                  <motion.div
                     className="p-2 rounded-lg bg-secondary/10"
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.1,
                       rotate: [0, -10, 10, 0],
                       backgroundColor: 'hsl(var(--secondary)/0.2)',
@@ -190,7 +190,7 @@ const About: React.FC = () => {
             </Card>
 
             <Card className="border border-border shadow-md hover:shadow-lg transition-all duration-300 relative group overflow-hidden">
-              <BorderBeam 
+              <BorderBeam
                 size={150}
                 duration={15}
                 delay={9}
@@ -200,9 +200,9 @@ const About: React.FC = () => {
               />
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 text-xl">
-                  <motion.div 
+                  <motion.div
                     className="p-2 rounded-lg bg-accent/10"
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.1,
                       backgroundColor: 'hsl(var(--accent)/0.2)',
                       transition: { duration: 0.3 }
@@ -237,7 +237,7 @@ const About: React.FC = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-text-light">
-                  Interning at Tech Breeze as a frontend developer while co-founding NPI Studio for freelance commercial projects. Combining academic knowledge with real-world development experience to deliver quality solutions.
+                  Interning at Google as a frontend developer while co-founding DDD Studio for freelance commercial projects. Combining academic knowledge with real-world development experience to deliver quality solutions.
                 </p>
               </CardContent>
             </Card>

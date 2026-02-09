@@ -10,14 +10,16 @@ import {
 } from 'lucide-react';
 
 // Import project logos
-import lotusShrineLogo from '../assets/Lotus Shrine/LOGO.png';
-import robopianodyLogo from '../assets/Robopianody/LOGO.webp';
-import edupathLogo from '../assets/EduPath MM/LOGO.jpg';
-import opgoLogo from '../assets/OpGO!!/LOGO.jpg';
-import medihubLogo from '../assets/MediHUb/LOGO.png';
-import baganFomoLogo from '../assets/Bagan FOMO/LOGO.png';
-import bankSecurityLogo from '../assets/Bank Security System/LOGO.png';
-import libraryManagementLogo from '../assets/Library Mamagement System/LOGO.jpg';
+// Import project logos
+// All logos replaced with generic logo
+const lotusShrineLogo = '/logo.png';
+const robopianodyLogo = '/logo.png';
+const edupathLogo = '/logo.png';
+const opgoLogo = '/logo.png';
+const medihubLogo = '/logo.png';
+const baganFomoLogo = '/logo.png';
+const bankSecurityLogo = '/logo.png';
+const libraryManagementLogo = '/logo.png';
 
 interface Project {
   id: number;
@@ -76,98 +78,98 @@ const Projects: React.FC = () => {
   const projects: Project[] = [
     {
       id: 1,
-      title: 'Lotus Shrine',
-      description: 'A web-based virtual shrine experience developed with React and Tailwind, enabling users to explore pagodas from anywhere.',
-      technologies: ['React', 'Tailwind CSS', 'Virtual Experience'],
+      title: 'Project Alpha',
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      technologies: ['React', 'Technology A', 'Technology B'],
       category: 'Web',
       logoUrl: lotusShrineLogo,
       sourceCodeType: 'github',
-      sourceCodeLink: 'https://github.com/KhantNyrrThwin/Lotus_Shrine',
-      detailedDescription: "Lotus Shrine offers a virtual pilgrimage experience, allowing users to explore Myanmar's sacred pagodas and learn about Buddhist culture.",
-      features: ['360° virtual pagoda tours', 'Cultural and historical information', 'Guided meditation sessions'],
-      demoLink: 'https://lotus-shrine-virtual.com',
+      sourceCodeLink: 'https://github.com/example/project-alpha',
+      detailedDescription: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      features: ['Feature 1', 'Feature 2', 'Feature 3'],
+      demoLink: 'https://example.com',
       span: 'large'
     },
     {
       id: 2,
-      title: 'Robopianody',
-      description: 'A robotics pianist built with LEGO Mindstorms EV3, capable of playing music through automated motor control.',
-      technologies: ['LEGO Mindstorms', 'Robotics'],
+      title: 'Project Beta',
+      description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      technologies: ['Tool X', 'Tool Y'],
       category: 'Robotics',
       logoUrl: robopianodyLogo,
       sourceCodeType: 'none',
-      demoLink: 'https://youtube.com/robopianody-demo',
+      demoLink: 'https://example.com',
       span: 'medium'
     },
     {
       id: 3,
-      title: 'EduPath MM',
-      description: 'An educational platform designed to provide learning resources and pathways for students in Myanmar.',
+      title: 'Project Gamma',
+      description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
       technologies: ['React', 'EdTech', 'Web'],
       category: 'Web',
       logoUrl: edupathLogo,
       sourceCodeType: 'github',
-      sourceCodeLink: 'https://github.com/KhantNyrrThwin/EduPath-MM',
-      demoLink: 'https://edupath-mm.com/demo',
+      sourceCodeLink: 'https://github.com/example/project-gamma',
+      demoLink: 'https://example.com',
       span: 'medium'
     },
     {
       id: 4,
-      title: 'OpGO!!',
-      description: 'An educational simulator that simplifies learning microprocessor architecture through interactive visuals.',
-      technologies: ['EdTech', 'Simulation'],
+      title: 'Project Delta',
+      description: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.',
+      technologies: ['Tech 1', 'Tech 2'],
       category: 'Web',
       logoUrl: opgoLogo,
       sourceCodeType: 'github',
-      sourceCodeLink: 'https://github.com/KhantNyrrThwin/OpGO-',
-      demoLink: 'https://opgo-simulator.edu/demo',
+      sourceCodeLink: 'https://github.com/example/project-delta',
+      demoLink: 'https://example.com',
       span: 'medium'
     },
     {
       id: 5,
-      title: 'MediHub',
-      description: 'A digital healthcare platform focused on improving medical information access and patient engagement.',
+      title: 'Project Epsilon',
+      description: 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.',
       technologies: ['React', 'Tailwind', 'HealthTech'],
       category: 'Web',
       logoUrl: medihubLogo,
       sourceCodeType: 'github',
-      sourceCodeLink: 'https://github.com/username/medihub',
-      demoLink: 'https://demo.medi-hub.com',
+      sourceCodeLink: 'https://github.com/example/project-epsilon',
+      demoLink: 'https://example.com',
       span: 'medium'
     },
     {
       id: 6,
-      title: 'Bagan FOMO',
-      description: 'A tourism application designed to help travelers discover and explore Bagan with a modern user experience.',
-      technologies: ['React Native', 'Tourism Tech'],
+      title: 'Project Zeta',
+      description: 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.',
+      technologies: ['Mobile', 'Tech'],
       category: 'Mobile',
       logoUrl: baganFomoLogo,
       sourceCodeType: 'google-drive',
-      sourceCodeLink: 'https://drive.google.com/file/d/1CvgUL_cJjI8RhC7NxIOFE8SSyCxkLPJ1/view?usp=sharing',
-      demoLink: 'https://bagan-fomo.com/demo',
+      sourceCodeLink: 'https://drive.google.com/example',
+      demoLink: 'https://example.com',
       span: 'large'
     },
     {
       id: 7,
-      title: 'Bank Security System',
-      description: 'An Arduino-powered security system designed to enhance physical banking protection.',
-      technologies: ['Arduino', 'Security Systems'],
+      title: 'Project Eta',
+      description: 'Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.',
+      technologies: ['Hardware', 'System'],
       category: 'Hardware',
       logoUrl: bankSecurityLogo,
       sourceCodeType: 'none',
-      demoLink: 'https://youtube.com/bank-security-demo',
+      demoLink: 'https://example.com',
       span: 'medium'
     },
     {
       id: 8,
-      title: 'Library Management System',
-      description: 'A full-stack academic project built with JSP and MySQL for efficient library operations.',
-      technologies: ['JSP', 'MySQL', 'Full-stack'],
+      title: 'Project Theta',
+      description: 'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.',
+      technologies: ['Stack', 'Database'],
       category: 'Web',
       logoUrl: libraryManagementLogo,
       sourceCodeType: 'google-drive',
-      sourceCodeLink: 'https://drive.google.com/drive/folders/example-library-management',
-      demoLink: 'https://library-system-demo.com',
+      sourceCodeLink: 'https://drive.google.com/example',
+      demoLink: 'https://example.com',
       span: 'medium'
     },
   ];
@@ -178,7 +180,7 @@ const Projects: React.FC = () => {
     ? projects
     : projects.filter(project => project.category === activeFilter);
 
-  
+
   return (
     <section id="projects" className="py-20 bg-background relative overflow-hidden">
       {/* Background decoration */}

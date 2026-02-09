@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download } from 'lucide-react';
-import meSayingThankYouImg from '../assets/Me Saying Thank You.png';
-import cvDownloadGif from '../assets/CV Download.gif';
-import resumePdf from '../assets/Khant Nyar Thwin Resume 2026.pdf';
+import meSayingThankYouImg from '/image.png';
+import cvDownloadGif from '/image.png';
+const resumePdf = '/image.png';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -29,7 +29,7 @@ const Contact: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/justicforyang@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/hello@example.com", {
         method: "POST",
         headers: {
           'Content-Type': 'application/json',
@@ -64,7 +64,7 @@ const Contact: React.FC = () => {
   const triggerDownload = () => {
     const link = document.createElement('a');
     link.href = resumePdf;
-    link.download = 'Khant_Nyar_Thwin_Resume.pdf';
+    link.download = 'Resume.png';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -100,7 +100,7 @@ const Contact: React.FC = () => {
       url: 'http://t.me/AbcdKntt',
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.14.141-.259.259-.427.259l.213-3.053 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
+          <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.14.141-.259.259-.427.259l.213-3.053 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.566-4.458c.538-.196 1.006.128.832.941z" />
         </svg>
       )
     }
@@ -219,7 +219,7 @@ const Contact: React.FC = () => {
                     </div>
                     <div className="ml-4">
                       <h4 className="font-bold text-lg text-text">Email</h4>
-                      <p className="text-text-light">justicforyang@gmail.com</p>
+                      <p className="text-text-light">hello@example.com</p>
                     </div>
                   </div>
 
@@ -231,7 +231,7 @@ const Contact: React.FC = () => {
                     </div>
                     <div className="ml-4">
                       <h4 className="font-bold text-lg text-text">Phone</h4>
-                      <p className="text-text-light">+95 998 807 8476</p>
+                      <p className="text-text-light">+1 234 567 890</p>
                     </div>
                   </div>
 

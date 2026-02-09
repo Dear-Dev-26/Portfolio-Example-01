@@ -6,21 +6,20 @@ import { Trophy, Medal, X, Info, ScanEye } from 'lucide-react';
 // Projects.tsx used 'cn'. I'll assume it's available or just use template literals to be safe since I'm rewriting the file.
 
 // Import Trophy Images
-import creativeAwardImg from '../assets/Trophys/Creative Award.png';
-import firstPrizeImg from '../assets/Trophys/First Prize.png';
-import peopleChoiceImg from '../assets/Trophys/People Choice Award.png';
-// CORRECTED: Changed .png to .jpg for Third Prize based on file listing
-import thirdPrizeImg from '../assets/Trophys/Third Prize.png';
+// Import Trophy Images
+const creativeAwardImg = '/trophy.png';
+const firstPrizeImg = '/trophy.png';
+const peopleChoiceImg = '/trophy.png';
+const thirdPrizeImg = '/trophy.png';
 
 // Import Certificate Images
-// Note: Filenames based on directory listing
-import cert00 from '../assets/Certificates/00. First Prize.jpg';
-import cert01 from '../assets/Certificates/01. First Prize.jpg';
-import cert02 from '../assets/Certificates/02. CodeMutant.jpg';
-import cert03 from '../assets/Certificates/03. Project (Portrait).jpg';
-import cert04 from '../assets/Certificates/04. Hackathon (Portrait).jpg';
-import cert06 from '../assets/Certificates/06. Organizer.jpg';
-import cert07 from '../assets/Certificates/07 Voluntenner.png';
+const cert00 = '/image.png';
+const cert01 = '/image.png';
+const cert02 = '/image.png';
+const cert03 = '/image.png';
+const cert04 = '/image.png';
+const cert06 = '/image.png';
+const cert07 = '/image.png';
 
 interface TrophyItem {
   id: number;
@@ -56,34 +55,34 @@ const Achievements: React.FC = () => {
   const trophies: TrophyItem[] = [
     {
       id: 1,
-      title: 'Creative Award',
-      event: 'Mandalay Engineering Festival 2024',
-      project: 'Robopianody Project',
+      title: 'Award A',
+      event: 'Event A',
+      project: 'Project Alpha',
       image: creativeAwardImg,
-      description: 'Awarded for the most innovative approach to robotics and music integration. Robopianody combines classical piano mechanics with modern automation.'
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
     },
     {
       id: 2,
-      title: 'First Prize',
-      event: 'MIIT Project Show 2024',
-      project: 'Robopianody Project',
+      title: 'Award B',
+      event: 'Event B',
+      project: 'Project Alpha',
       image: firstPrizeImg,
-      description: 'Secured 1st place among 50+ projects. Recognized for outstanding technical complexity, user interface design, and overall presentation excellence.'
+      description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'
     },
     {
       id: 3,
-      title: 'People Choice Award',
-      event: 'MIIT Project Show 2024',
-      project: 'Robopianody Project',
+      title: 'Award C',
+      event: 'Event B',
+      project: 'Project Alpha',
       image: peopleChoiceImg,
-      description: 'Voted as the favorite project by exhibition attendees. This award highlights the engaging user experience and public appeal of the Robopianody system.'
+      description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.'
     },
     {
       id: 4,
-      title: 'Third Prize',
-      event: 'MIIT Code Mutant 2024',
+      title: 'Award D',
+      event: 'Event C',
       image: thirdPrizeImg, // Now using the JPG
-      description: 'Achieved 3rd position in the competitive coding hackathon. Demonstrated rapid problem-solving skills and efficient algorithm implementation under time pressure.',
+      description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
       scale: 1 // Reduced size as requested
     }
   ];
@@ -100,58 +99,58 @@ const Achievements: React.FC = () => {
   const certificates: CertificateItem[] = [
     {
       id: '00',
-      title: 'First Prize',
-      event: 'MIIT Project Show 2024',
-      project: 'Robopianody',
+      title: 'Certificate A',
+      event: 'Event X',
+      project: 'Project Alpha',
       image: cert00,
-      details: 'Awarded First Prize for the Robopianody project at the MIIT Project Show 2024, recognizing excellence in engineering and innovation.'
+      details: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
     },
     {
       id: '01',
-      title: 'People Choice Award',
-      event: 'MIIT Project Show 2024',
-      project: 'Robopianody',
+      title: 'Certificate B',
+      event: 'Event X',
+      project: 'Project Alpha',
       image: cert01,
-      details: 'Voted as the People\'s Choice Award winner at MIIT Project Show 2024 for the Robopianody project.'
+      details: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
     },
     {
       id: '02',
-      title: 'Third Prize',
-      event: 'MIIT Code Mutant 2024',
+      title: 'Certificate C',
+      event: 'Event Y',
       image: cert02,
-      details: 'Secured Third Prize at the MIIT Code Mutant 2024 coding competition.'
+      details: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'
     },
     {
       id: '03',
-      title: 'Certificate of Participation',
-      event: 'Myanmar Engineering Festival 2024',
-      project: 'Lotus Shrine',
+      title: 'Certificate D',
+      event: 'Event Z',
+      project: 'Project Gamma',
       image: cert03,
       orientation: 'portrait',
-      details: 'Certificate of Participation for showcasing the Lotus Shrine project at the Myanmar Engineering Festival 2024.'
+      details: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.'
     },
     {
       id: '04',
-      title: 'Certificate of Participation',
-      event: 'Myanmar Engineering Festival 2024',
-      project: 'Hackathon',
+      title: 'Certificate E',
+      event: 'Event Z',
+      project: 'Project Delta',
       image: cert04,
       orientation: 'portrait',
-      details: 'Certificate of Participation for competing in the Hackathon at the Myanmar Engineering Festival 2024.'
+      details: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
     },
     {
       id: '06',
-      title: 'Organizer',
-      event: 'MIC STEM Festival 2025',
+      title: 'Certificate F',
+      event: 'Event W',
       image: cert06,
-      details: 'Served as an Organizer for the MIC STEM Festival 2025, contributing to the successful execution of the event.'
+      details: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.'
     },
     {
       id: '07',
-      title: 'Volunteer',
-      event: 'Myanmar Earthquake 2025', // Using the label user gave, though title implies earthquake relief/response?
+      title: 'Certificate G',
+      event: 'Event V', // Using the label user gave, though title implies earthquake relief/response?
       image: cert07,
-      details: 'Certificate of Appreciation for volunteering efforts during the Myanmar Earthquake 2025 initiatives.'
+      details: 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.'
     }
   ];
 

@@ -29,11 +29,11 @@ export interface Image3DGalleryProps {
 const ThreeDImageGallery: React.FC<Image3DGalleryProps> = ({
   // Default images if none are provided
   images = [
-    "https://images.pexels.com/photos/2514035/pexels-photo-2514035.jpeg?auto=compress&cs=tinysrgb&w=800",
-    "https://images.pexels.com/photos/816608/pexels-photo-816608.jpeg?auto=compress&cs=tinysrgb&w=800",
-    "https://images.pexels.com/photos/1271620/pexels-photo-1271620.jpeg?auto=compress&cs=tinysrgb&w=800",
-    "https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=800",
-    "https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "/image.png",
+    "/image.png",
+    "/image.png",
+    "/image.png",
+    "/image.png",
   ],
   width = 800, // Default width for the gallery container
   height = 300, // Default height for the gallery container
